@@ -1,0 +1,340 @@
+﻿@model CA_3.Models.FarmDetails
+
+@{
+    ViewData["Title"] = "Crop Advisory";
+}
+
+<style>
+    .advisory-container {
+        max-width: 950px;
+        margin: 35px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    }
+
+    .advisory-heading {
+        color: #166534;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .advisory-description {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 9px;
+        padding: 11px;
+    }
+
+    .sensor-panel {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        padding: 20px;
+        border-radius: 12px;
+        margin: 25px 0;
+    }
+
+        .sensor-panel h3 {
+            color: #166534;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+    .sensor-status {
+        font-size: 14px;
+        color: #475569;
+        margin-top: 12px;
+    }
+
+    .submit-button {
+        background: #15803d;
+        border: none;
+        color: white;
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+        .submit-button:hover {
+            background: #166534;
+        }
+</style>
+
+<div class="advisory-container">
+
+    <h1 class="advisory-heading">
+        🌱 Smart Crop Advisory
+    </h1>
+
+    <p class="advisory-description">
+        Enter your farm details to receive the top 3
+        crop recommendations based on the Kaggle dataset.
+    </p>
+
+    <form asp-controller="Home"
+          asp-action="GetAdvisory"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label asp-for="Location"
+                       class="form-label">Location</label>
+
+                <input asp-for="Location"
+                       class="form-control"
+                       placeholder="Enter your location"
+                       required />
+
+                <span asp-validation-for="Location"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="LandArea"
+                       class="form-label">Land Area (acres)</label>
+
+                <input asp-for="LandArea"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="LandArea"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Nitrogen"
+                       class="form-label">Nitrogen (N)</label>
+
+                <input asp-for="Nitrogen"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="Nitrogen"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Phosphorus"
+                       class="form-label">Phosphorus (P)</label>
+
+                <input asp-for="Phosphorus"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="Phosphorus"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Potassium"
+                       class="form-label">Potassium (K)</label>
+
+                <input asp-for="Potassium"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="Potassium"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="PH"
+                       class="form-label">Soil pH</label>
+
+                <input asp-for="PH"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="PH"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Rainfall"
+                       class="form-label">Rainfall (mm)</label>
+
+                <input asp-for="Rainfall"
+                       type="number"
+                       step="any"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="Rainfall"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="SoilType"
+                       class="form-label">Soil Type</label>
+
+                <select asp-for="SoilType"
+                        class="form-select"
+                        required>
+                    <option value="">Select soil type</option>
+                    <option value="Loamy">Loamy</option>
+                    <option value="Clay Loam">Clay Loam</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                    <option value="Sandy">Sandy</option>
+                    <option value="Black">Black</option>
+                    <option value="Alluvial">Alluvial</option>
+                </select>
+
+                <span asp-validation-for="SoilType"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="IrrigationSource"
+                       class="form-label">Irrigation Source</label>
+
+                <select asp-for="IrrigationSource"
+                        class="form-select"
+                        required>
+                    <option value="">Select irrigation source</option>
+                    <option value="Canal">Canal</option>
+                    <option value="Tube Well">Tube Well</option>
+                    <option value="Rainfed">Rainfed</option>
+                </select>
+
+                <span asp-validation-for="IrrigationSource"
+                      class="text-danger"></span>
+            </div>
+
+        </div>
+
+        <!-- DHT11 SENSOR SIMULATION -->
+
+        <div class="sensor-panel">
+
+            <h3>🌡 DHT11 Sensor Readings</h3>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="Temperature"
+                           class="form-label">
+                        Temperature (°C)
+                    </label>
+
+                    <input asp-for="Temperature"
+                           type="number"
+                           step="any"
+                           class="form-control"
+                           required />
+
+                    <span asp-validation-for="Temperature"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Humidity"
+                           class="form-label">
+                        Humidity (%)
+                    </label>
+
+                    <input asp-for="Humidity"
+                           type="number"
+                           step="any"
+                           class="form-control"
+                           required />
+
+                    <span asp-validation-for="Humidity"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="readSensorBtn"
+                    class="btn btn-success mt-3">
+                🌡 Read DHT11 Sensor
+            </button>
+
+            <p id="sensorStatus"
+               class="sensor-status">
+                Simulation ready. Click the button
+                to load sample readings.
+            </p>
+
+        </div>
+
+        <button type="submit"
+                class="submit-button">
+            Get Crop Recommendations →
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    document.getElementById("readSensorBtn")
+        .addEventListener("click", async function () {
+
+            const button = this;
+            const status =
+                document.getElementById("sensorStatus");
+
+            button.disabled = true;
+            status.textContent = "Reading DHT11 sensor...";
+
+            try {
+                const response = await fetch("/api/sensor/latest");
+
+                if (!response.ok) {
+                    throw new Error("Sensor API unavailable.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("Temperature").value =
+                    data.temperature;
+
+                document.getElementById("Humidity").value =
+                    data.humidity;
+
+          
+
+            } catch (error) {
+
+                status.textContent =
+                    "Unable to read sensor: " + error.message;
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+        });
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

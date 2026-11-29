@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>CA_3</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="Data\Crop_recommendation.csv" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="Data\Crop_recommendation.csv">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+	</ItemGroup>
+</Project>

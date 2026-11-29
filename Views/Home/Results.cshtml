@@ -1,0 +1,318 @@
+﻿@model List<CA_3.Models.CropSuggestion>
+
+@{
+    ViewData["Title"] = "Crop Recommendations";
+    var recommendations = Model ?? new List<CA_3.Models.CropSuggestion>();
+    int rank = 0;
+}
+
+<style>
+    .crop-results {
+        max-width: 1150px;
+        margin: 35px auto;
+        font-family: Arial, sans-serif;
+    }
+
+    .results-header {
+        background: linear-gradient(135deg, #14532d, #15803d);
+        color: white;
+        padding: 35px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+        .results-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .results-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+    .crop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 22px;
+    }
+
+    .crop-card {
+        background: white;
+        border: 1px solid #e2e8e5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+        .crop-card:first-child {
+            border: 2px solid #16a34a;
+        }
+
+    .crop-rank {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 7px 12px;
+        border-radius: 20px;
+    }
+
+    .crop-name {
+        font-size: 25px;
+        font-weight: 700;
+        margin: 20px 0 8px;
+        color: #183b29;
+    }
+
+    .crop-status {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .score-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 9px;
+    }
+
+    .score-value {
+        color: #15803d;
+        font-size: 26px;
+        font-weight: 800;
+    }
+
+    .score-track {
+        width: 100%;
+        height: 11px;
+        background: #e5e7eb;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .score-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #86efac, #16a34a);
+        border-radius: 20px;
+    }
+
+    .crop-section {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 16px;
+        margin-top: 16px;
+    }
+
+        .crop-section h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 9px;
+        }
+
+        .crop-section p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #475569;
+            margin: 0;
+        }
+
+    .crop-detail {
+        margin-bottom: 9px;
+        font-size: 14px;
+        color: #475569;
+    }
+
+        .crop-detail strong {
+            color: #334155;
+        }
+
+    .results-footer {
+        margin-top: 28px;
+        padding: 22px;
+        border-radius: 14px;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #365544;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .results-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .results-button {
+        display: inline-block;
+        background: #15803d;
+        color: white;
+        padding: 13px 22px;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+        .results-button:hover {
+            background: #166534;
+            color: white;
+        }
+
+    .results-empty {
+        text-align: center;
+        padding: 55px 20px;
+        background: #f8fafc;
+        border-radius: 15px;
+    }
+
+    @@media (max-width: 650px) {
+        .crop-results {
+            margin: 15px auto;
+        }
+
+        .results-header {
+            padding: 24px;
+        }
+
+            .results-header h1 {
+                font-size: 24px;
+            }
+
+        .crop-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="crop-results">
+
+    <div class="results-header">
+        <h1>🌱 Your Crop Recommendations</h1>
+        <p>
+            Discover the top crop matches based on your
+            soil nutrients and environmental conditions.
+        </p>
+    </div>
+
+    @if (recommendations.Count == 0)
+    {
+        <div class="results-empty">
+            <h2>No recommendations available</h2>
+            <p>Please check your farm details and try again.</p>
+        </div>
+    }
+    else
+    {
+        <div class="crop-grid">
+
+            @foreach (var crop in recommendations)
+            {
+                rank++;
+
+                <div class="crop-card">
+
+                    <span class="crop-rank">
+                        @if (rank == 1)
+                        {
+                            <text>★ Best Dataset Match</text>
+                        }
+                        else
+                        {
+                            <text>Rank #@rank</text>
+                        }
+                    </span>
+
+                    <h2 class="crop-name">
+                        🌾 @crop.CropName
+                    </h2>
+
+                    <div class="crop-status">
+                        @crop.Suitability
+                    </div>
+
+                    <div class="score-row">
+                        <strong>Dataset Similarity</strong>
+                        <span class="score-value">
+                            @crop.SuitabilityScore%
+                        </span>
+                    </div>
+
+                    <div class="score-track">
+                        <div class="score-fill"
+                             style="width: @(Math.Clamp(crop.SuitabilityScore, 0, 100))%;">
+                        </div>
+                    </div>
+
+                    <div class="crop-section">
+                        <h3>Why this crop?</h3>
+                        <p>@crop.Reason</p>
+                    </div>
+
+                    <div class="crop-section">
+                        <h3>Growing Information</h3>
+
+                        <div class="crop-detail">
+                            <strong>Season:</strong>
+                            @crop.GrowingSeason
+                        </div>
+
+                        <div class="crop-detail">
+                            <strong>Water:</strong>
+                            @crop.WaterRequirement
+                        </div>
+                    </div>
+
+                    <div class="crop-section">
+                        <h3>Farming Advice</h3>
+                        <p>@crop.FarmingTip</p>
+                    </div>
+
+                    <div class="crop-section">
+                        <h3>Soil Nutrient Advice</h3>
+
+                        <div class="crop-detail">
+                            <strong>Nitrogen:</strong>
+                            @crop.NitrogenAdvice
+                        </div>
+
+                        <div class="crop-detail">
+                            <strong>Phosphorus:</strong>
+                            @crop.PhosphorusAdvice
+                        </div>
+
+                        <div class="crop-detail">
+                            <strong>Potassium:</strong>
+                            @crop.PotassiumAdvice
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+    <div class="results-footer">
+        <strong>Important:</strong>
+        These recommendations are generated using numerical
+        similarity to examples in the Kaggle crop dataset.
+        Scores are not probabilities of successful cultivation.
+        Always consider local climate, soil testing, water
+        availability and agricultural expert guidance.
+    </div>
+
+    <div class="results-actions">
+        <a asp-controller="Home"
+           asp-action="Advisory"
+           class="results-button">
+            ← Check Another Farm
+        </a>
+    </div>
+
+</div>

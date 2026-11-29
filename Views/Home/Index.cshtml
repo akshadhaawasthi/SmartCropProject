@@ -1,0 +1,804 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "SmartCrop | Intelligent Agriculture";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartCrop | Intelligent Agriculture</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+            :root {
+                --green: #173f2b;
+                --dark: #102c20;
+                --lime: #c5df91;
+                --ivory: #f7f7f0;
+                --sage: #e8eee2;
+                --muted: #788477;
+                --gold: #d6a15d;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                background: var(--ivory);
+                color: var(--green);
+                font-family: 'DM Sans', sans-serif;
+            }
+
+            a {
+                text-decoration: none;
+            }
+
+            /* NAVIGATION */
+
+            .navbar {
+                background: rgba(247,247,240,.96);
+                padding: 17px 0;
+                border-bottom: 1px solid #e6e9df;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--green);
+                font-family: 'Manrope', sans-serif;
+                font-size: 23px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+                background: var(--green);
+                color: var(--lime);
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                font-size: 21px;
+            }
+
+            .nav-link {
+                color: #526357 !important;
+                font-size: 13px;
+                font-weight: 600;
+                margin: 0 10px;
+                transition: .2s;
+            }
+
+                .nav-link:hover {
+                    color: #769c4e !important;
+                }
+
+            .nav-action {
+                background: var(--green);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 7px;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+                .nav-action:hover {
+                    background: #285b3d;
+                    color: white;
+                }
+
+            /* HERO */
+
+            .hero {
+                padding: 75px 0 85px;
+                overflow: hidden;
+            }
+
+            .eyebrow {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                color: #72934d;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+                .eyebrow::before {
+                    content: "";
+                    width: 25px;
+                    height: 2px;
+                    background: var(--gold);
+                }
+
+            .hero h1 {
+                font-family: 'Manrope', sans-serif;
+                font-size: clamp(42px, 5.4vw, 70px);
+                font-weight: 800;
+                line-height: 1.12;
+                letter-spacing: -3px;
+                margin: 24px 0;
+                max-width: 650px;
+            }
+
+                .hero h1 span {
+                    color: #789b50;
+                }
+
+            .hero-copy {
+                color: #748174;
+                font-size: 16px;
+                line-height: 1.9;
+                max-width: 520px;
+            }
+
+            .primary-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 20px;
+                padding: 16px 23px;
+                border-radius: 7px;
+                background: var(--green);
+                color: white;
+                font-weight: 700;
+                font-size: 13px;
+                transition: .25s;
+            }
+
+                .primary-btn:hover {
+                    background: #2c6341;
+                    color: white;
+                    transform: translateY(-3px);
+                }
+
+            .secondary-btn {
+                display: inline-block;
+                padding: 15px 20px;
+                color: var(--green);
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .hero-visual {
+                position: relative;
+                padding: 15px 15px 35px 35px;
+            }
+
+            .hero-image {
+                height: 440px;
+                width: 100%;
+                object-fit: cover;
+                border-radius: 12px;
+            }
+
+            .image-caption {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                background: white;
+                padding: 19px 22px;
+                border-radius: 9px;
+                box-shadow: 0 12px 35px rgba(20,50,30,.12);
+            }
+
+                .image-caption small {
+                    color: #80907e;
+                    letter-spacing: 1px;
+                    font-size: 10px;
+                    font-weight: 700;
+                }
+
+                .image-caption h5 {
+                    font-size: 16px;
+                    font-weight: 800;
+                    margin: 6px 0 0;
+                }
+
+            .hero-bottom {
+                margin-top: 60px;
+                padding-top: 25px;
+                border-top: 1px solid #e1e7db;
+            }
+
+                .hero-bottom strong {
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 21px;
+                    font-weight: 800;
+                }
+
+                .hero-bottom span {
+                    color: #829080;
+                    font-size: 12px;
+                    display: block;
+                    margin-top: 4px;
+                }
+
+            /* SECTION COMMON */
+
+            .section {
+                padding: 90px 0;
+            }
+
+            .section-label {
+                color: #819d5c;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .section-title {
+                font-family: 'Manrope', sans-serif;
+                font-size: clamp(30px, 4vw, 43px);
+                font-weight: 800;
+                letter-spacing: -1.5px;
+                margin-top: 13px;
+            }
+
+            .section-text {
+                color: var(--muted);
+                line-height: 1.85;
+                font-size: 14px;
+            }
+
+            /* ADVISORY PREVIEW */
+
+            .advisory-section {
+                background: #eaf0e5;
+            }
+
+            .advisory-card {
+                background: white;
+                border: 1px solid #e1e9dc;
+                border-radius: 12px;
+                padding: 28px;
+                height: 100%;
+            }
+
+            .advisory-icon {
+                width: 47px;
+                height: 47px;
+                background: #edf4e7;
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                font-size: 22px;
+                margin-bottom: 23px;
+            }
+
+            .advisory-card h4 {
+                font-size: 17px;
+                font-weight: 800;
+            }
+
+            .advisory-card p {
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.8;
+                margin: 12px 0 0;
+            }
+
+            .text-link {
+                color: #789b50;
+                font-size: 12px;
+                font-weight: 800;
+                display: inline-block;
+                margin-top: 20px;
+            }
+
+            /* HOW IT WORKS */
+
+            .step-card {
+                border-top: 2px solid #dce5d5;
+                padding-top: 24px;
+                height: 100%;
+            }
+
+            .step-no {
+                color: #8ca568;
+                font-family: 'Manrope', sans-serif;
+                font-size: 34px;
+                font-weight: 800;
+            }
+
+            .step-card h4 {
+                font-size: 18px;
+                font-weight: 800;
+                margin: 17px 0 10px;
+            }
+
+            .step-card p {
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            /* ABOUT */
+
+            .about-section {
+                background: var(--dark);
+                color: white;
+                border-radius: 15px;
+                overflow: hidden;
+            }
+
+            .about-content {
+                padding: 60px;
+            }
+
+                .about-content h2 {
+                    font-family: 'Manrope', sans-serif;
+                    font-size: clamp(30px, 4vw, 43px);
+                    font-weight: 800;
+                    letter-spacing: -1px;
+                    margin: 18px 0;
+                }
+
+                .about-content p {
+                    color: #c2d1c4;
+                    font-size: 14px;
+                    line-height: 1.9;
+                }
+
+            .about-image {
+                height: 100%;
+                min-height: 420px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .about-label {
+                color: var(--lime);
+            }
+
+            /* CTA */
+
+            .cta {
+                background: var(--sage);
+                padding: 65px 30px;
+                border-radius: 14px;
+                text-align: center;
+            }
+
+                .cta h2 {
+                    font-family: 'Manrope', sans-serif;
+                    font-weight: 800;
+                    font-size: clamp(27px, 4vw, 40px);
+                }
+
+                .cta p {
+                    max-width: 570px;
+                    margin: 15px auto 25px;
+                    color: var(--muted);
+                    font-size: 14px;
+                    line-height: 1.8;
+                }
+
+            /* FOOTER */
+
+            footer {
+                background: var(--dark);
+                color: white;
+                padding: 40px 0;
+                margin-top: 90px;
+            }
+
+                footer p {
+                    color: #b9c9bc;
+                    font-size: 12px;
+                    margin: 7px 0 0;
+                }
+
+                footer a {
+                    color: #d4e1d2;
+                    font-size: 12px;
+                    margin-left: 20px;
+                }
+
+            @@media(max-width: 991px) {
+                .hero {
+                    padding-top: 50px;
+                }
+
+                .hero-visual {
+                    margin-top: 40px;
+                    padding-left: 15px;
+                }
+
+                .about-content {
+                    padding: 35px;
+                }
+            }
+
+            @@media(max-width: 576px) {
+                .hero h1 {
+                    letter-spacing: -1.5px;
+                }
+
+                .hero-image {
+                    height: 300px;
+                }
+
+                .section {
+                    padding: 65px 0;
+                }
+
+                .hero-bottom {
+                    margin-top: 40px;
+                }
+
+                .image-caption {
+                    left: 0;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="brand" href="#home">
+                <span class="brand-icon">🌱</span>
+                SmartCrop
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto align-items-lg-center">
+                    <a class="nav-link" href="#home">Home</a>
+                    <a class="nav-link" href="#advisory">Services</a>
+                    <a class="nav-link" href="#process">How It Works</a>
+                    <a class="nav-link" href="#about">About</a>
+                    <a class="nav-link" href="#contact">Contact</a>
+                    <a class="nav-action ms-lg-3 mt-3 mt-lg-0" href="/Home/Advisory">
+                        Explore Platform ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="eyebrow">Intelligent Agriculture Platform</div>
+
+                    <h1>
+                        Better Farming
+                        Begins With
+                        <span>Better Decisions.</span>
+                    </h1>
+
+                    <p class="hero-copy">
+                        Agriculture meets intelligent technology.
+                        SmartCrop helps small and marginal farmers
+                        understand their soil, explore suitable crops
+                        and make more informed farming decisions.
+                    </p>
+
+                    <div class="mt-4">
+                        <a href="/Home/Advisory" class="primary-btn">
+                            Get Crop Advisory <span>↗</span>
+                        </a>
+                        <a href="#about" class="secondary-btn">
+                            Learn More →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+
+                        <img class="hero-image"
+                             src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200"
+                             alt="Green agricultural fields" />
+
+                        <div class="image-caption">
+                            <small>OUR FOCUS</small>
+                            <h5>Technology for Every Farmer.</h5>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row hero-bottom g-4">
+                <div class="col-6 col-md-3">
+                    <strong>01</strong>
+                    <span>Soil-based insights</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <strong>02</strong>
+                    <span>Crop suitability</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <strong>03</strong>
+                    <span>Weather information</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <strong>04</strong>
+                    <span>Practical guidance</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ADVISORY SERVICES -->
+    <section class="section advisory-section" id="advisory">
+        <div class="container">
+
+            <div class="row align-items-end mb-5">
+                <div class="col-lg-7">
+                    <div class="section-label">Our Services</div>
+                    <h2 class="section-title">
+                        Practical Insights.<br />Smarter Agriculture.
+                    </h2>
+                </div>
+                <div class="col-lg-5">
+                    <p class="section-text">
+                        Access essential agricultural information
+                        through clearly organized advisory services
+                        designed around farmers' needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">🌱</div>
+                        <h4>Crop Recommendation</h4>
+                        <p>
+                            Explore suitable crops using relevant
+                            soil parameters and environmental conditions.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">🧪</div>
+                        <h4>Soil Health Analysis</h4>
+                        <p>
+                            Understand soil pH and nutrient values,
+                            including nitrogen, phosphorus and potassium.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">🌦️</div>
+                        <h4>Weather Advisory</h4>
+                        <p>
+                            Use weather information to support
+                            better planning of agricultural activities.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">💧</div>
+                        <h4>Water Management</h4>
+                        <p>
+                            Understand irrigation considerations
+                            based on crop and environmental needs.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">🌾</div>
+                        <h4>Fertilizer Guidance</h4>
+                        <p>
+                            Learn about nutrient requirements and
+                            responsible fertilizer management.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="advisory-card">
+                        <div class="advisory-icon">📋</div>
+                        <h4>Farm Information</h4>
+                        <p>
+                            Organize farm details and use them
+                            to support personalized advisory services.
+                        </p>
+                        <a href="#contact" class="text-link">EXPLORE SERVICE ↗</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="process">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <div class="section-label">Simple Process</div>
+                <h2 class="section-title">How SmartCrop Works</h2>
+                <p class="section-text mx-auto">
+                    A simple process to help farmers access
+                    relevant agricultural recommendations.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-no">01</div>
+                        <h4>Enter Farm Details</h4>
+                        <p>
+                            Provide relevant information about soil,
+                            location and farming conditions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-no">02</div>
+                        <h4>Analyse Information</h4>
+                        <p>
+                            The system processes the submitted
+                            information using its advisory logic.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-no">03</div>
+                        <h4>Receive Guidance</h4>
+                        <p>
+                            View relevant crop suggestions and
+                            agricultural guidance in one place.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="container" id="about">
+        <div class="about-section">
+            <div class="row g-0 align-items-stretch">
+
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <div class="section-label about-label">
+                            About SmartCrop
+                        </div>
+
+                        <h2>Making Agricultural Knowledge More Accessible.</h2>
+
+                        <p>
+                            Small and marginal farmers often make important
+                            decisions with limited access to timely,
+                            understandable and relevant agricultural information.
+                        </p>
+
+                        <p>
+                            SmartCrop aims to bridge this information gap
+                            through a farmer-focused digital platform that
+                            brings crop, soil and weather insights together.
+                        </p>
+
+                        <p>
+                            Our goal is to make technology practical,
+                            accessible and useful for everyday farming decisions.
+                        </p>
+
+                        <a href="#contact" class="primary-btn mt-3">
+                            Discover Our Approach ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <img class="about-image"
+                         src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1000"
+                         alt="Farmer working in an agricultural field" />
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="cta">
+
+                <div class="section-label">A Smarter Agricultural Future</div>
+
+                <h2 class="mt-3">
+                    Let's Make Every Farming Decision Count.
+                </h2>
+
+                <p>
+                    Explore a more informed approach to agriculture
+                    with soil insights, crop recommendations and
+                    farmer-friendly guidance.
+                </p>
+
+                <a href="#advisory" class="primary-btn">
+                    Explore SmartCrop ↗
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center gy-3">
+
+                <div class="col-md-6">
+                    <a class="brand text-white" href="#home">
+                        <span class="brand-icon">🌱</span>
+                        SmartCrop
+                    </a>
+                    <p>Intelligent Agriculture. Informed Decisions.</p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <a href="#home">Home</a>
+                    <a href="#advisory">Services</a>
+                    <a href="#about">About</a>
+                    <p class="mt-3">
+                        © 2026 SmartCrop Advisory System.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
